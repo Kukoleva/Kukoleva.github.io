@@ -35,6 +35,20 @@ const crumbs = [
   ...(category ? [{ name: category.data.title, url: site.url + `/services/${category.id}/` }] : []),
   { name: service.data.title },
 ]
+
+// Сопоставление «услуга → статьи блога» для блока «Читайте также» (внутренняя перелинковка)
+const blogRelated: Record<string, string[]> = {
+  'omolazhivayushchiy-piling': ['biostimulyatory-vs-fillery', 'longevity-beauty-zdorovoe-starenie'],
+  'mikronidling-lico': ['longevity-beauty-zdorovoe-starenie', 'biostimulyatory-vs-fillery'],
+  'uhodovaya-procedura': ['peptidy-vmesto-kislot', 'mitohondrialnyj-uhod'],
+  'karboksiterapiya': ['ekzosomy-i-regenerativnaya-estetika'],
+  'procedura-sovershennoe-siyanie': ['mitohondrialnyj-uhod'],
+  'konsultaciya': ['peptidy-vmesto-kislot', 'biostimulyatory-vs-fillery'],
+}
+
+const relatedPosts = (await getCollection('blog')).filter(
+  (p) => !p.data.draft && (blogRelated[service.id] ?? []).includes(p.id),
+)
 ---
 
 <Layout
@@ -122,6 +136,23 @@ const crumbs = [
               price={s.data.price}
               description={s.data.shortDescription}
             />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedPosts.length > 0 && (
+      <section class="mt-12">
+        <h2 class="font-serif text-2xl text-plum md:text-3xl">Читайте также</h2>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          {relatedPosts.map((p) => (
+            <a
+              href={`/blog/${p.id}/`}
+              class="rounded-card border border-border bg-card p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/50"
+            >
+              <span class="text-xs font-semibold uppercase tracking-wide text-fg/50">Блог</span>
+              <h3 class="mt-1 font-serif text-lg leading-snug text-plum">{p.data.title}</h3>
+            </a>
           ))}
         </div>
       </section>

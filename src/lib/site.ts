@@ -3,7 +3,7 @@ export const site = {
   brand: 'Beauty Studio',
   tagline: 'Кабинет эстетической косметологии в Гомеле',
   legalName: 'Beauty Studio — кабинет эстетической косметологии',
-  url: 'https://kukoleva.github.io',
+  url: 'https://icosmetologist.by',
   defaultImage: '/images/IMG22.webp',
   phone: '+375291770822',
   phoneDisplay: '+375 (29) 177-08-22',
@@ -67,6 +67,7 @@ export const advantages = [
 export const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
+  '@id': site.url + '/#business',
   name: site.brand,
   legalName: site.legalName,
   description:
@@ -143,4 +144,62 @@ export const breadcrumbSchema = (items: { name: string; url?: string }[]) => ({
     name: i.name,
     ...(i.url ? { item: i.url } : {}),
   })),
+})
+// ===== Разметка организации (Organization) =====
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': site.url + '/#organization',
+  name: site.brand,
+  legalName: site.legalName,
+  url: site.url,
+  logo: site.url + '/images/IMG_logo.webp',
+  image: site.url + site.defaultImage,
+  telephone: site.phone,
+  sameAs: [site.socials.instagram, site.socials.tiktok, site.socials.telegram],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+}
+
+// ===== Разметка сайта (WebSite) =====
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': site.url + '/#website',
+  name: site.brand,
+  url: site.url,
+  inLanguage: 'ru-RU',
+  publisher: {
+    '@type': 'Organization',
+    '@id': site.url + '/#organization',
+    name: site.brand,
+    url: site.url,
+    logo: site.url + '/images/IMG_logo.webp',
+  },
+}
+
+// ===== Разметка статьи блога (BlogPosting) =====
+export const blogPostingSchema = (p: {
+  title: string
+  description: string
+  image?: string
+  pubDate: Date
+  updatedDate?: Date
+  slug: string
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: p.title,
+  description: p.description,
+  image: p.image ? (p.image.startsWith('http') ? p.image : site.url + p.image) : site.url + site.defaultImage,
+  datePublished: p.pubDate.toISOString(),
+  ...(p.updatedDate ? { dateModified: p.updatedDate.toISOString() } : {}),
+  author: { '@type': 'Person', name: site.specialist.name, url: site.url },
+  publisher: { '@type': 'Organization', '@id': site.url + '/#organization', name: site.brand, url: site.url, logo: site.url + '/images/IMG_logo.webp' },
+  mainEntityOfPage: site.url + `/blog/${p.slug}/`,
 })

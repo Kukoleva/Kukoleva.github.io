@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
-Sitemap: https://kukoleva.github.io/sitemap-index.xml
+Sitemap: https://icosmetologist.by/sitemap-index.xml

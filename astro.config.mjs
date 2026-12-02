@@ -7,8 +7,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://astro.build/config
 export default defineConfig({
   // От этого домена строятся canonical, Open Graph и sitemap
-  site: 'https://kukoleva.github.io',
-  // User-сайт GitHub Pages (репозиторий kukoleva.github.io) размещается в корне
+  site: 'https://icosmetologist.by',
+  // Кастомный домен icosmetologist.by на GitHub Pages (репозиторий kukoleva.github.io) размещается в корне
   base: '/',
   integrations: [
     react(),

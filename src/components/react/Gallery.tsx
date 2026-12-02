@@ -38,6 +38,8 @@ export default function Gallery({ images, label = 'Галерея' }: Props) {
             <img
               src={img.src}
               alt={img.alt}
+              width={320}
+              height={384}
               loading="lazy"
               decoding="async"
               draggable={false}

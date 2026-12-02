@@ -1,6 +1,6 @@
 ---
 slug: piling-bio-renewal-arkana
-title: 'Пилинг Bio Renewal ARKANA (всесезонный)'
+title: 'Пилинг Bio Renewal ARKANA'
 category: 'pilingi'
 price: 100
 shortDescription: 'Всесезонный пилинг Bio Renewal ARKANA в Гомеле — мягкое обновление кожи даже летом.'

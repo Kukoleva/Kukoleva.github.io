@@ -1,5 +1,5 @@
 # Decap CMS — управление ценами и текстами Beauty Studio
-# Админка: https://kukoleva.github.io/admin/
+# Админка: https://icosmetologist.by/admin/
 # Документация: https://decapcms.org/docs/intro/
 
 backend:
@@ -13,8 +13,8 @@ local_backend: false
 media_folder: 'public/images/media'
 public_folder: '/images/media'
 
-site_url: https://kukoleva.github.io
-display_url: https://kukoleva.github.io
+site_url: https://icosmetologist.by
+display_url: https://icosmetologist.by
 locale: ru
 
 collections:

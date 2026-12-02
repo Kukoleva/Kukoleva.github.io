@@ -4,6 +4,7 @@ import { site } from '../lib/site'
 const nav = [
   { href: '/', label: 'Главная' },
   { href: '/services/', label: 'Услуги и цены' },
+  { href: '/blog/', label: 'Блог' },
   { href: '/#works', label: 'Работы' },
   { href: '/#reviews', label: 'Отзывы' },
   { href: '/#faq', label: 'Вопросы' },
@@ -49,7 +50,7 @@ const callLinks = [
       <button
         type="button"
         data-dialog-open="call-dialog"
-        class="rounded-card bg-btn px-4 py-2 font-semibold text-white shadow-btn transition hover:bg-btn-dark hover:shadow-btn-hover"
+        class="hidden rounded-card bg-btn px-4 py-2 font-semibold text-white shadow-btn transition hover:bg-btn-dark hover:shadow-btn-hover md:inline-flex"
       >
         📞 Связаться
       </button>
@@ -104,7 +105,8 @@ const callLinks = [
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    background: var(--color-plum-dark);
+    background: #2b0f33;
+    color: #fff;
     padding: 5rem 1.5rem 1.5rem;
     transform: translateX(-100%);
     transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -118,6 +120,7 @@ const callLinks = [
     padding: 0.5rem 0.75rem;
     font-size: 1rem;
     font-weight: 600;
+    color: #fff;
     transition: background 0.2s;
   }
   .nav-link:hover {
@@ -154,9 +157,8 @@ const callLinks = [
   }
 
   [data-header].is-scrolled {
-    background: color-mix(in srgb, var(--color-plum) 88%, transparent);
+    background: var(--color-plum);
     box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(12px);
   }
 </style>
 

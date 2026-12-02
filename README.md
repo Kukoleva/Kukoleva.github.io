@@ -3,6 +3,8 @@
 Статический сайт-визитка на **Astro 7** (Content Collections + Tailwind CSS v4 + React-острова).
 Оптимизирован под техническое SEO и Core Web Vitals.
 
+Production: https://icosmetologist.by
+
 Кабинет косметолога Куколевой Анастасии Геннадьевны в Гомеле:
 г. Гомель, площадь Привокзальная, 1, гостиница «Гомель», 7 этаж, каб. 716.
 
@@ -31,7 +33,7 @@ npm run check     # проверка типов (astro check)
 
 ## SEO
 
-- 27 страниц: главная + 5 категорий + 21 услуга; плюс `/services/` (каталог) и `404`
+- 35 страниц: главная + 5 категорий + 21 услуга + блог (лента + 5 статей); плюс `/services/` (каталог) и `404`
 - Автоматический `sitemap-index.xml` (интеграция `@astrojs/sitemap`)
 - Структурированные данные: LocalBusiness (BeautySalon) + Service + Offer, FAQPage, BreadcrumbList, AggregateRating
 - Оптимизация изображений через `astro:assets` (WebP/AVIF, width/height против CLS)

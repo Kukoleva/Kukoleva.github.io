@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content'
+import type { GetStaticPathsOptions } from 'astro'
+import Layout from '../../layouts/Layout.astro'
+import Breadcrumbs from '../../components/Breadcrumbs.astro'
+
+// Примечание: для встроенной пагинации Astro нужен динамический маршрут с параметром `page`.
+// Файл назван `[...page].astro` вместо `index.astro`, чтобы первая страница отдавалась по адресу `/blog/`,
+// а последующие — `/blog/2/`, `/blog/3/` и т.д. (rest-параметр обрабатывает случай «без номера страницы»).
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = (await getCollection('blog'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  return paginate(posts, { pageSize: 9 })
+}
+
+const { page } = Astro.props
+
+const title = 'Блог — уход за кожей | Beauty Studio, Гомель'
+const description =
+  'Статьи косметолога-эстетиста об уходе за кожей: пептиды, биостимуляторы коллагена, экзосомы, митохондриальный уход и здоровое старение кожи.'
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+
+// Нормализуем trailing slash для ссылок пагинации (GitHub Pages, directory-режим)
+const ensureSlash = (u?: string) => (u ? (u.endsWith('/') ? u : u + '/') : '')
+const canonicalPath = page.currentPage === 1 ? '/blog/' : `/blog/${page.currentPage}/`
+---
+
+<Layout title={title} description={description} path={canonicalPath}>
+  <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Блог' }]} />
+
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="text-center font-serif text-3xl text-plum md:text-5xl">Блог</h1>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-fg/70">
+      Разбираем темы эстетической косметологии простым языком: без обещаний и мифов, только то, что можно применять на
+      практике.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {page.data.map((post) => (
+        <a
+          href={`/blog/${post.id}/`}
+          class="group flex flex-col rounded-card border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-card"
+        >
+          <span class="text-xs font-semibold uppercase tracking-wide text-fg/50">{fmt(post.data.pubDate)}</span>
+          <h2 class="mt-2 font-serif text-xl leading-snug text-plum transition group-hover:text-accent-dark">
+            {post.data.title}
+          </h2>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-fg/70">{post.data.description}</p>
+          <span class="mt-4 font-semibold text-accent-dark transition group-hover:underline">Читать →</span>
+        </a>
+      ))}
+    </div>
+
+    {page.lastPage > 1 && (
+      <nav class="mt-10 flex items-center justify-center gap-6" aria-label="Пагинация блога">
+        {page.url.prev ? (
+          <a href={ensureSlash(page.url.prev)} class="font-semibold text-accent-dark hover:underline">← Назад</a>
+        ) : (
+          <span class="text-fg/40">← Назад</span>
+        )}
+        <span class="text-sm font-semibold text-fg/70">Страница {page.currentPage} из {page.lastPage}</span>
+        {page.url.next ? (
+          <a href={ensureSlash(page.url.next)} class="font-semibold text-accent-dark hover:underline">Вперёд →</a>
+        ) : (
+          <span class="text-fg/40">Вперёд →</span>
+        )}
+      </nav>
+    )}
+  </section>
+</Layout>
