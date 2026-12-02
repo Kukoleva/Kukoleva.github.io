@@ -6,20 +6,76 @@ interface Props {
 const { items, title = 'Частые вопросы' } = Astro.props
 ---
 
-<section id="faq" class="mx-auto max-w-3xl px-4 py-14">
-  <h2 class="text-center font-serif text-3xl text-plum md:text-4xl">{title}</h2>
-  <div class="mt-8 flex flex-col gap-3">
-    {items.map((f, i) => (
-      <details
-        class="group overflow-hidden rounded-card border border-border bg-card shadow-sm"
-        open={i === 0}
-      >
-        <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-plum transition hover:bg-accent/5 [&::-webkit-details-marker]:hidden">
-          {f.q}
-          <span class="shrink-0 text-xl text-accent-dark transition-transform group-open:rotate-45">+</span>
-        </summary>
-        <p class="px-5 pb-4 text-sm leading-relaxed text-fg/75">{f.a}</p>
-      </details>
-    ))}
+<section id="faq" class="faq">
+  <div class="container faq__inner">
+    <h2 class="faq__title">{title}</h2>
+    <div class="faq__list">
+      {items.map((f, i) => (
+        <details
+          class="faq__item fade-in"
+          data-reveal
+          data-reveal-delay={String((i % 5) * 80)}
+          open={i === 0}
+        >
+          <summary class="faq__q">
+            {f.q}
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
+
+<style>
+  .faq {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .faq__inner {
+    max-width: 44rem;
+  }
+  .faq__title {
+    margin-bottom: 2.5rem;
+  }
+  .faq__item {
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .faq__item:last-child {
+    border-bottom: 0.5px solid var(--color-border-hairline);
+  }
+  .faq__q {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--color-text-deep);
+  }
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    flex-shrink: 0;
+    color: var(--color-text-deep);
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 300ms var(--ease-out-quint);
+  }
+  details[open] .faq__icon {
+    transform: rotate(45deg);
+  }
+  .faq__a {
+    padding-bottom: 1.5rem;
+    max-width: 38rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+</style>

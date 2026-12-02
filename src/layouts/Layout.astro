@@ -36,13 +36,14 @@ const bookWhatsapp =
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex,follow" />}
-    <meta name="theme-color" content="#ff00ff" />
+    <meta name="theme-color" content="#f5efe6" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="yandex-verification" content="de46c259f3f331fb" />
 
@@ -64,12 +65,8 @@ const bookWhatsapp =
     <link rel="icon" type="image/jpeg" href="/images/IMG_logo.jpeg" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/cormorant-garamond-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
 
     <ClientRouter />
 
@@ -77,9 +74,10 @@ const bookWhatsapp =
       <script type="application/ld+json" set:html={JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)} />
     )}
   </head>
-  <body class="flex min-h-screen flex-col bg-bg font-sans text-fg">
+  <body class="flex min-h-screen flex-col bg-bg-champagne font-sans text-text-primary">
+    <a href="#main" class="skip-link">К основному содержимому</a>
     <Header />
-    <main class="flex-1">
+    <main id="main" class="flex-1" tabindex="-1">
       <slot />
     </main>
     <Footer />
@@ -92,52 +90,17 @@ const bookWhatsapp =
         href={bookWhatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        class="block rounded-card bg-gradient-to-r from-accent to-accent-dark py-3 text-center font-semibold text-white shadow-btn"
+        class="block rounded-card border border-accent-gold bg-graphite py-3 text-center font-medium text-white"
       >
-        📞 Записаться на приём
+        Записаться на приём
       </a>
     </div>
     <div class="h-16 md:hidden" aria-hidden="true"></div>
 
     <script>
-      // Появление секций при скролле (IntersectionObserver) — повторно после каждой навигации
-      function initReveal() {
-        const els = document.querySelectorAll('.reveal:not(.revealed)')
-        if (!('IntersectionObserver' in window)) {
-          els.forEach((el) => el.classList.add('revealed'))
-          return
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add('revealed')
-                io.unobserve(e.target)
-              }
-            })
-          },
-          { threshold: 0.12 },
-        )
-        els.forEach((el) => io.observe(el))
-      }
+      import { initReveal } from '../scripts/reveal'
       document.addEventListener('astro:page-load', initReveal)
-
-      // Neon ripple — эффект «волны» при клике по CTA-кнопкам
-      document.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement | null
-        if (!target) return
-        const host = target.closest('.shadow-btn, [data-ripple]') as HTMLElement | null
-        if (!host) return
-        const rect = host.getBoundingClientRect()
-        const size = Math.max(rect.width, rect.height, 40)
-        const ink = document.createElement('span')
-        ink.className = 'ripple-ink'
-        ink.style.width = ink.style.height = `${size}px`
-        ink.style.left = `${e.clientX - rect.left - size / 2}px`
-        ink.style.top = `${e.clientY - rect.top - size / 2}px`
-        host.appendChild(ink)
-        ink.addEventListener('animationend', () => ink.remove())
-      })
+      initReveal()
     </script>
   </body>
 </html>

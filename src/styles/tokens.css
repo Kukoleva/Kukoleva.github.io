@@ -1,0 +1,85 @@
+/* ============================================
+   Дизайн-токены — Quiet Luxury
+   Палитра + типографика в @theme (Tailwind v4) → генерируют утилиты.
+   Spacing / радиусы / тени / transition — обычные :root-переменные.
+   ============================================ */
+
+@theme {
+  /* Цвета — целевые значения */
+  --color-bg-champagne: #f5efe6;
+  --color-bg-sand: #efe7da;
+  --color-bg-elevated: #faf6f0;
+
+  --color-text-primary: #2e2e2e;
+  --color-text-deep: #3b2f2a;
+  --color-text-muted: #6b625b;
+
+  --color-accent-sage: #8a9a7b;
+  --color-accent-sage-soft: #c8d1be;
+  --color-accent-gold: #b8975a;
+  --color-accent-gold-soft: #d4c4a0;
+  --color-graphite: #26211f;
+
+  --color-border-hairline: #e5ddd0;
+
+  /* Мост совместимости (старые имена утилит → новая палитра) */
+  --color-bg: #f5efe6;
+  --color-fg: #2e2e2e;
+  --color-card: #faf6f0;
+  --color-border: #e5ddd0;
+  --color-gold: #b8975a;
+  --color-plum: #3b2f2a;
+  --color-plum-dark: #26211f;
+  --color-accent: #b8975a;
+  --color-accent-dark: #3b2f2a;
+  --color-accent-soft: #c8d1be;
+  --color-btn: #2e2e2e;
+  --color-btn-dark: #26211f;
+
+  /* Типографика */
+  --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Радиус (для утилиты rounded-card) */
+  --radius-card: 4px;
+
+  /* Тени — единая минимальная */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-btn-hover: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root {
+  /* Spacing scale — шаг 8px */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-7: 3.5rem;
+  --space-8: 4rem;
+  --space-9: 4.5rem;
+  --space-10: 5rem;
+  --space-11: 5.5rem;
+  --space-12: 6rem;
+  --space-13: 6.5rem;
+  --space-14: 7rem;
+  --space-15: 7.5rem;
+  --space-16: 8rem;
+
+  /* Радиусы (минимальные) */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Типографика — clamp() */
+  --text-h1: clamp(2.5rem, 6vw, 6rem);
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --text-body: 1rem;
+
+  /* Transition */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fade: 700ms;
+}
