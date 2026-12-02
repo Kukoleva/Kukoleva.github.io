@@ -4,16 +4,16 @@ import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import Faq from '../components/Faq.astro'
 import BookingForm from '../components/react/BookingForm.tsx'
-import Gallery from '../components/react/Gallery.tsx'
 import { site, advantages, faqSchema, organizationSchema, websiteSchema } from '../lib/site'
-import { reviews, faqs, priceCards, works, certs } from '../lib/data'
+import { reviews, faqs, works, certs } from '../lib/data'
 import hero from '../assets/hero.webp'
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order)
 const services = await getCollection('services')
 
-const bookingServices = services.map((s) => ({ title: s.data.title, price: s.data.price }))
-const countFor = (slug: string) => services.filter((s) => s.data.category === slug).length
+const serviceGroups = categories
+  .map((c) => ({ category: c, items: services.filter((s) => s.data.category === c.id) }))
+  .filter((g) => g.items.length > 0)
 
 const title = 'Beauty Studio — эстетическая косметология в Гомеле'
 const description =
@@ -27,315 +27,862 @@ const description =
   jsonLd={[organizationSchema, websiteSchema, faqSchema(faqs)]}
 >
   <!-- ГЕРОЙ -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-plum to-plum-dark px-4 pb-16 pt-14 text-white md:pt-20">
-    <div aria-hidden="true" class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/30 blur-3xl"></div>
-    <div aria-hidden="true" class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#b026ff]/40 blur-3xl"></div>
-
-    <div class="relative mx-auto flex max-w-5xl flex-col items-center gap-10 md:flex-row md:justify-between">
-      <div class="max-w-xl text-center md:text-left">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur-md">
-          ⭐ 5.0 · г. Гомель, гостиница «Гомель»
-        </span>
-        <h1 class="mt-5 font-serif text-4xl leading-tight md:text-6xl">
-          Кабинет <em class="italic text-accent-soft">эстетической</em> косметологии в Гомеле
-        </h1>
-        <p class="mt-4 text-white/80">
-          Чистка лица, пилинги, массаж, микронидлинг и комплексные программы — у косметолога-эстетиста
-          Анастасии Куколевой.
-        </p>
-        <div class="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
-          <a
-            href="/services/"
-            class="rounded-card bg-btn px-8 py-3 font-semibold text-white shadow-btn transition hover:-translate-y-0.5 hover:bg-btn-dark hover:shadow-btn-hover"
-          >
-            Выбрать услугу
-          </a>
-          <a
-            href="/#booking"
-            class="rounded-card border border-white/40 px-8 py-3 font-semibold backdrop-blur-sm transition hover:bg-white/10"
-          >
-            📞 Записаться
-          </a>
-        </div>
-        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-5 text-center md:text-left">
-          <div>
-            <p class="font-serif text-2xl text-accent-soft md:text-3xl">5-й</p>
-            <p class="text-xs text-white/60">разряд косметолога</p>
-          </div>
-          <div>
-            <p class="font-serif text-2xl text-accent-soft md:text-3xl">21</p>
-            <p class="text-xs text-white/60">процедура в каталоге</p>
-          </div>
-          <div>
-            <p class="font-serif text-2xl text-accent-soft md:text-3xl">5.0</p>
-            <p class="text-xs text-white/60">оценка клиентов</p>
+  <section class="hero">
+    <div class="container">
+      <div class="hero__grid grid-12">
+        <div class="hero__text">
+          <p class="hero__overline fade-in" data-reveal>Косметология премиум-класса</p>
+          <h1 class="hero__title fade-in" data-reveal data-reveal-delay="80">Эстетика кожи</h1>
+          <p class="hero__subtitle fade-in" data-reveal data-reveal-delay="160">
+            Индивидуальные программы ухода от косметолога-эстетиста Анастасии Куколевой — в центре Гомеля.
+          </p>
+          <div class="hero__action fade-in" data-reveal data-reveal-delay="240">
+            <a href="/services/" data-astro-prefetch class="hero__cta">Смотреть услуги</a>
           </div>
         </div>
-      </div>
 
-      <div class="relative">
-        <div
-          aria-hidden="true"
-          class="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[9rem] rounded-b-card border-2 border-accent/50"
-        ></div>
-        <div class="relative aspect-[4/5] w-56 md:w-72">
+        <div class="hero__media fade-in-slow" data-reveal>
           <Image
             src={hero}
             alt={`Косметолог ${site.specialist.name} — Beauty Studio, Гомель`}
-            width={560}
-            height={700}
-            quality={80}
+            width={640}
+            height={800}
+            quality={82}
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="absolute inset-0 h-full w-full rounded-t-[9rem] rounded-b-card object-cover shadow-card"
+            class="hero__img"
           />
         </div>
-        <span
-          class="animate-floaty absolute -left-6 bottom-8 rounded-card border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md"
-        >
-          ✨ 7 этаж, каб. 716
-        </span>
       </div>
     </div>
   </section>
-  <!-- БЕГУЩАЯ СТРОКА -->
-  <div class="marquee overflow-hidden border-b border-border bg-card py-3.5" aria-hidden="true">
-    <div class="marquee-track items-center font-serif text-lg uppercase tracking-[0.2em] text-plum">
-      {[0, 1].map((_) => (
-        <div class="flex items-center">
-          {['Чистка лица', 'Пилинги', 'Массаж лица', 'Микронидлинг', 'Брови', 'Уходовые программы', 'Консультация'].map(
-            (t) => (
-              <span class="flex items-center">
-                <span class="px-6">{t}</span>
-                <span class="text-accent">✦</span>
-              </span>
-            ),
-          )}
-        </div>
-      ))}
-    </div>
-  </div>
+  
 
   <!-- ПРЕИМУЩЕСТВА -->
-  <section class="mx-auto max-w-6xl px-4 py-12">
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {advantages.map((a) => (
-        <div class="reveal h-full rounded-card border border-border bg-card p-5 shadow-sm">
-          <span class="text-2xl" aria-hidden="true">{a.icon}</span>
-          <h3 class="mt-2 font-semibold text-plum">{a.title}</h3>
-          <p class="mt-1 text-sm text-fg/70">{a.text}</p>
+  <section class="adv">
+    <div class="container">
+      <div class="adv__grid">
+        {advantages.map((a, i) => (
+          <div class="adv__item fade-in" data-reveal data-reveal-delay={String((i % 4) * 80)}>
+            <p class="adv__title">{a.title}</p>
+            <p class="adv__text">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section id="services" class="svc">
+    <div class="container">
+      <div class="svc__head">
+        <h2>Услуги и цены</h2>
+        <p class="svc__lead">Фиксированные цены — без сюрпризов. Оплата на месте после процедуры.</p>
+      </div>
+
+      <div class="svc__grid grid-12">
+        <div class="svc-list">
+          {serviceGroups.map((g) => (
+            <div class="svc-group">
+              <p class="svc-group__label">{g.category.data.title}</p>
+              {g.items.map((s, i) => (
+                <article
+                  class="svc-item fade-in"
+                  data-reveal
+                  data-reveal-delay={String((i % 6) * 80)}
+                  itemscope
+                  itemtype="https://schema.org/Service"
+                >
+                  <div class="svc-item__main">
+                    <a href={`/services/${s.id}/`} data-astro-prefetch class="svc-item__link" itemprop="url">
+                      <h3 class="svc-item__title" itemprop="name">{s.data.title}</h3>
+                    </a>
+                    <p class="svc-item__desc" itemprop="description">{s.data.shortDescription}</p>
+                  </div>
+                  <div class="svc-item__meta">
+                    <span class="svc-item__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                      <meta itemprop="price" content={`${s.data.price}`} />
+                      <meta itemprop="priceCurrency" content="BYN" />
+                      {s.data.price} р
+                    </span>
+                    {s.data.duration && <span class="svc-item__duration">{s.data.duration}</span>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
         </div>
-      ))}
+
+        <aside class="svc-aside">
+          <div class="svc-aside__inner">
+            <p class="svc-aside__note">Первая консультация — 30 минут</p>
+            <a href="/#booking" data-astro-prefetch class="svc-aside__cta">Записаться</a>
+            <p class="svc-aside__hint">Или напишите в WhatsApp — подберём удобное время.</p>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
-
-  <!-- КАТАЛОГ КАТЕГОРИЙ -->
-  <section id="services" class="mx-auto max-w-6xl px-4 py-14">
-    <h2 class="text-center font-serif text-3xl text-plum md:text-4xl">Услуги и цены</h2>
-    <p class="mx-auto mt-3 max-w-xl text-center text-fg/70">
-      Выберите категорию — внутри полный перечень процедур с фиксированными ценами, без сюрпризов.
-    </p>
-
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {categories.map((c) => (
-        <a
-          href={`/services/${c.id}/`}
-          class="group flex flex-col rounded-card border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-card"
-        >
-          <span class="w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-accent-dark">
-            {countFor(c.id)} процедур
-          </span>
-          <span class="mt-3 text-3xl" aria-hidden="true">{c.data.icon}</span>
-          <h3 class="mt-2 font-serif text-2xl text-plum">{c.data.title}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-fg/70">{c.data.description}</p>
-          <span class="mt-4 font-semibold text-accent-dark transition group-hover:underline">Смотреть →</span>
-        </a>
-      ))}
-
-      <a
-        href="/services/"
-        class="flex flex-col justify-center rounded-card border-2 border-dashed border-border bg-card/50 p-6 text-center transition hover:border-accent hover:bg-card"
-      >
-        <span class="text-3xl" aria-hidden="true">🗂️</span>
-        <p class="mt-2 font-serif text-2xl text-plum">Все услуги</p>
-        <p class="mt-2 text-sm text-fg/70">Полный каталог из 21 процедуры с ценами</p>
-        <span class="mt-4 font-semibold text-accent-dark">Открыть каталог →</span>
-      </a>
-    </div>
-  </section>
-  <!-- ПРАЙС-ЛИСТ (фото) -->
-  <section class="mx-auto max-w-6xl px-4 py-10">
-    <h2 class="mb-8 text-center font-serif text-3xl text-plum md:text-4xl">Прайс-лист</h2>
-    <Gallery client:visible images={priceCards} label="Фото прайс-листа" />
-  </section>
-
   <!-- ЦИТАТА -->
-  <div class="px-4 py-10 text-center">
-    <blockquote class="mx-auto max-w-xl font-serif text-2xl leading-snug text-plum md:text-3xl">
-      <p><strong>{site.quote.accent}</strong> {site.quote.line1}</p>
-      <p>{site.quote.line2}</p>
-      <p class="mt-3 text-lg text-accent-dark md:text-xl">{site.quote.tail}</p>
-    </blockquote>
-  </div>
+  <section class="quote">
+    <div class="container">
+      <blockquote class="quote__text fade-in" data-reveal>
+        <p>{site.quote.accent} {site.quote.line1} {site.quote.line2}</p>
+        <p class="quote__tail">{site.quote.tail}</p>
+      </blockquote>
+    </div>
+  </section>
 
-  <!-- РАБОТЫ -->
-  <section id="works" class="mx-auto max-w-6xl px-4 py-12">
-    <h2 class="mb-8 text-center font-serif text-3xl text-plum md:text-4xl">Наши работы</h2>
-    <Gallery client:visible images={works} label="Фото работ — результаты процедур" />
+  <!-- РЕЗУЛЬТАТЫ / РАБОТЫ -->
+  <section id="works" class="works">
+    <div class="container">
+      <h2 class="works__title">Наши работы</h2>
+      <div class="works__grid">
+        {works.map((w, i) => (
+          <figure class="works__item fade-in" data-reveal data-reveal-delay={String((i % 6) * 80)}>
+            <img src={w.src} alt={w.alt} loading="lazy" decoding="async" class="works__img" />
+          </figure>
+        ))}
+      </div>
+    </div>
   </section>
 
   <!-- ОТЗЫВЫ -->
-  <section id="reviews" class="mx-auto max-w-6xl px-4 py-14">
-    <h2 class="text-center font-serif text-3xl text-plum md:text-4xl">Отзывы клиентов</h2>
-    <p class="mx-auto mt-3 max-w-xl text-center text-fg/70">
-      Средняя оценка {(reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length).toFixed(1)} из 5 —
-      реальные отзывы из мессенджеров.
-    </p>
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <div class="reviews__head">
+        <h2>Отзывы клиентов</h2>
+        <p class="reviews__lead">
+          Средняя оценка {(reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length).toFixed(1)} из 5 —
+          реальные отзывы из мессенджеров.
+        </p>
+      </div>
 
-    <div class="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-4">
-      {reviews.map((r) => (
-        <article
-          class="flex w-72 shrink-0 snap-center flex-col rounded-card border border-border bg-card p-5 shadow-sm md:w-80"
-        >
-          <span class="text-accent" aria-label={`Оценка ${r.stars} из 5`}>
-            {'★'.repeat(r.stars)}
-            <span class="text-border">{'★'.repeat(5 - r.stars)}</span>
-          </span>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-fg/80">«{r.text}»</p>
-          <div class="mt-4 flex items-end justify-between gap-3 border-t border-border pt-3">
-            <div>
-              <p class="font-semibold text-plum">{r.name}</p>
-              <p class="text-xs text-fg/60">{r.service}</p>
-            </div>
-            {r.shot && (
-              <a
-                href={r.shot}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Скриншот отзыва — ${r.name}`}
-                class="shrink-0 overflow-hidden rounded-lg border border-border transition hover:-translate-y-0.5 hover:shadow-card"
-              >
-                <img
-                  src={r.shot}
-                  alt={`Скриншот отзыва — ${r.name}`}
-                  width="40"
-                  height="56"
-                  loading="lazy"
-                  class="h-14 w-10 object-cover object-top"
-                />
-              </a>
-            )}
-          </div>
-        </article>
-      ))}
-    </div>
+      <div class="reviews__list">
+        {reviews.map((r, i) => (
+          <figure class="reviews__item fade-in" data-reveal data-reveal-delay={String((i % 5) * 80)}>
+            <blockquote class="reviews__text">«{r.text}»</blockquote>
+            <figcaption class="reviews__author">
+              <span class="reviews__name">{r.name}</span>
+              <span class="reviews__service"> — {r.service}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
 
-    <div class="mt-8 text-center">
-      <a
-        href={site.socials.telegram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-card border-2 border-plum px-8 py-3 font-semibold text-plum transition hover:bg-plum hover:text-white"
-      >
-        Оставить отзыв в Telegram →
+      <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" class="reviews__cta">
+        Оставить отзыв в Telegram
       </a>
     </div>
   </section>
 
   <!-- ФОРМА ЗАПИСИ -->
-  <BookingForm
-    client:load
-    services={bookingServices}
-    phone={site.phone}
-    phoneDisplay={site.phoneDisplay}
-    whatsapp={site.socials.whatsapp}
-    telegram={site.socials.telegram}
-  />
+  <BookingForm client:visible whatsapp={site.socials.whatsapp} />
+  <noscript>
+    <div class="container booking-noscript">
+      Запись: <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> ·{' '}
+      <a href={site.socials.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </noscript>
 
   <!-- FAQ -->
   <Faq items={faqs} />
   <!-- О СПЕЦИАЛИСТЕ -->
-  <section id="about" class="mx-auto max-w-4xl px-4 py-10">
-    <article class="flex flex-col items-center gap-6 rounded-card bg-card p-8 shadow-card md:flex-row md:gap-10">
-      <div class="relative aspect-[4/5] w-44 shrink-0 md:w-52">
-        <Image
-          src={hero}
-          alt={`Косметолог ${site.specialist.name} — Beauty Studio, Гомель`}
-          width={416}
-          height={520}
-          quality={80}
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 h-full w-full rounded-card object-cover shadow-btn"
-        />
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about__grid grid-12">
+        <div class="about__media fade-in-slow" data-reveal>
+          <Image
+            src={hero}
+            alt={`Косметолог ${site.specialist.name} — Beauty Studio, Гомель`}
+            width={520}
+            height={650}
+            quality={82}
+            loading="lazy"
+            decoding="async"
+            class="about__img"
+          />
+        </div>
+
+        <div class="about__text">
+          <p class="about__overline fade-in" data-reveal>О специалисте</p>
+          <h2 class="about__name fade-in" data-reveal data-reveal-delay="80">{site.specialist.name}</h2>
+          <p class="about__rank fade-in" data-reveal data-reveal-delay="160">{site.specialist.rank}</p>
+          <p class="about__extra fade-in" data-reveal data-reveal-delay="200">{site.specialist.extra}</p>
+          <p class="about__desc fade-in" data-reveal data-reveal-delay="240">
+            Приём ведётся в кабинете 716 гостиницы «Гомель» — по предварительной записи.
+          </p>
+        </div>
       </div>
-      <div class="text-center md:text-left">
-        <h2 class="font-serif text-3xl text-plum">{site.specialist.name}</h2>
-        <p class="mt-2 font-semibold text-accent-dark">{site.specialist.rank}</p>
-        <p class="mt-1 text-fg/80">{site.specialist.extra}</p>
-        <p class="mt-4 text-sm text-fg/70">
-          Приём ведётся в кабинете 716 гостиницы «Гомель» — по предварительной записи.
-        </p>
-      </div>
-    </article>
+    </div>
   </section>
 
   <!-- СЕРТИФИКАТЫ -->
-  <section id="certs" class="mx-auto max-w-6xl px-4 py-12">
-    <h2 class="mb-8 text-center font-serif text-3xl text-plum md:text-4xl">Дипломы и сертификаты</h2>
-    <Gallery client:visible images={certs} label="Дипломы и сертификаты косметолога" />
+  <section id="certs" class="certs">
+    <div class="container">
+      <h2 class="certs__title">Дипломы и сертификаты</h2>
+      <div class="certs__grid">
+        {certs.map((c, i) => (
+          <a
+            href={c.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="certs__item fade-in"
+            data-reveal
+            data-reveal-delay={String((i % 6) * 80)}
+          >
+            <img src={c.src} alt={c.alt} loading="lazy" decoding="async" class="certs__img" />
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
 
-  <!-- КОНТАКТЫ + КАРТА -->
-  <section id="contacts" class="mx-auto max-w-6xl px-4 py-12">
-    <h2 class="mb-8 text-center font-serif text-3xl text-plum md:text-4xl">Как нас найти</h2>
-    <div class="grid gap-5 md:grid-cols-3">
-      <div class="rounded-card bg-card p-6 text-center shadow-card">
-        <span class="text-3xl" aria-hidden="true">📍</span>
-        <h3 class="mt-2 font-serif text-xl text-plum">Адрес студии</h3>
-        <address class="mt-2 not-italic leading-relaxed">
-          {site.address.lines.map((l) => <span>{l}<br /></span>)}
-        </address>
-        <a
-          href={site.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-3 inline-block font-semibold text-accent-dark underline-offset-4 hover:underline"
-        >
-          Открыть карту →
-        </a>
+  <!-- КОНТАКТЫ -->
+  <section id="contacts" class="contacts">
+    <div class="container">
+      <h2 class="contacts__title">Как нас найти</h2>
+
+      <div class="contacts__grid grid-12">
+        <div class="contacts__info">
+          <address class="contacts__address">
+            {site.address.lines.map((l) => <span>{l}<br /></span>)}
+          </address>
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" class="contacts__map-link">Открыть карту</a>
+
+          <dl class="contacts__meta">
+            <div>
+              <dt>Телефон</dt>
+              <dd><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></dd>
+            </div>
+            <div>
+              <dt>Режим работы</dt>
+              <dd>{site.hours}</dd>
+            </div>
+            <div>
+              <dt>Запись</dt>
+              <dd>
+                <a href={site.socials.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                {' · '}
+                <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+                {' · '}
+                <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contacts__map">
+          <iframe
+            title="Карта: гостиница «Гомель», пл. Привокзальная, 1"
+            src={site.mapEmbed}
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
-      <div class="rounded-card bg-card p-6 text-center shadow-card">
-        <span class="text-3xl" aria-hidden="true">🕘</span>
-        <h3 class="mt-2 font-serif text-xl text-plum">Работаем</h3>
-        <p class="mt-2">{site.hours}</p>
-      </div>
-      <div class="rounded-card bg-card p-6 text-center shadow-card">
-        <span class="text-3xl" aria-hidden="true">📞</span>
-        <h3 class="mt-2 font-serif text-xl text-plum">Связаться</h3>
-        <p class="mt-2">
-          <a href={`tel:${site.phone}`} class="font-semibold text-accent-dark hover:underline">
-            {site.phoneDisplay}
-          </a>
-        </p>
-        <p class="mt-1 text-sm">
-          <a href={site.socials.whatsapp} target="_blank" rel="noopener noreferrer" class="text-accent-dark hover:underline">WhatsApp</a>
-          {' · '}
-          <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" class="text-accent-dark hover:underline">Telegram</a>
-          {' · '}
-          <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" class="text-accent-dark hover:underline">Instagram</a>
-        </p>
-      </div>
-    </div>
-    <div class="mt-6 overflow-hidden rounded-card border border-border shadow-card">
-      <iframe
-        title="Карта: гостиница «Гомель», пл. Привокзальная, 1"
-        src={site.mapEmbed}
-        class="h-72 w-full"
-        loading="lazy"
-        allowfullscreen
-      ></iframe>
     </div>
   </section>
+
+<style>
+  .hero {
+    padding-block: 4rem 5rem;
+    background: var(--color-bg-champagne);
+  }
+  .hero__grid {
+    align-items: center;
+  }
+  .hero__text {
+    grid-column: 1 / span 5;
+  }
+  .hero__media {
+    grid-column: 7 / span 6;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212, 196, 160, 0.14);
+    pointer-events: none;
+  }
+
+  .hero__overline {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .hero__overline::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--color-accent-gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero__title {
+    margin-top: 1.5rem;
+    line-height: 1.05;
+  }
+
+  .hero__subtitle {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .hero__action {
+    margin-top: 2.5rem;
+  }
+  .hero__cta {
+    display: inline-block;
+    padding: 16px 32px;
+    background: var(--color-graphite);
+    color: var(--color-bg-champagne);
+    border: 1px solid var(--color-accent-gold);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    position: relative;
+  }
+  .hero__cta::after {
+    content: '';
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 14px;
+    height: 1px;
+    background: var(--color-accent-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease-out-quint);
+  }
+  .hero__cta:hover {
+    text-decoration: none;
+    color: var(--color-bg-champagne);
+  }
+  .hero__cta:hover::after {
+    transform: scaleX(1);
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: 7.5rem 8rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .hero__text,
+    .hero__media {
+      grid-column: 1 / -1;
+    }
+    .hero__media {
+      max-width: 28rem;
+    }
+  }
+
+  /* ===== Секция услуг ===== */
+  .svc {
+    padding-block: 4rem 5rem;
+  }
+  .svc__head {
+    margin-bottom: 3rem;
+    max-width: 40rem;
+  }
+  .svc__lead {
+    margin-top: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .svc__grid {
+    align-items: start;
+  }
+  .svc-list {
+    grid-column: 1 / span 7;
+  }
+  .svc-aside {
+    grid-column: 9 / span 4;
+  }
+  .svc-aside__inner {
+    position: sticky;
+    top: 6rem;
+    padding: 1.75rem;
+    border: 0.5px solid var(--color-border-hairline);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+  }
+
+  .svc-group {
+    margin-bottom: 2.5rem;
+  }
+  .svc-group__label {
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .svc-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .svc-item__main {
+    min-width: 0;
+    flex: 1;
+  }
+  .svc-item__link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 300ms var(--ease-out-quint);
+  }
+  .svc-item__link:hover {
+    text-decoration: none;
+    transform: translateX(4px);
+  }
+  .svc-item__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-text-deep);
+  }
+  .svc-item__link:hover .svc-item__title {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .svc-item__desc {
+    margin-top: 0.4rem;
+    max-width: 36rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  .svc-item__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+  .svc-item__price {
+    font-weight: 500;
+    color: var(--color-text-deep);
+  }
+
+  .svc-aside__note {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+  .svc-aside__cta {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--color-graphite);
+    color: var(--color-bg-champagne);
+    border: 1px solid var(--color-accent-gold);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .svc-aside__cta:hover {
+    color: var(--color-bg-champagne);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-gold);
+  }
+  .svc-aside__hint {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .svc-list,
+    .svc-aside {
+      grid-column: 1 / -1;
+    }
+    .svc-aside__inner {
+      position: static;
+    }
+  }
+  @media (max-width: 640px) {
+    .svc-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+
+  /* ===== О специалисте ===== */
+  .about {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .about__grid {
+    align-items: center;
+  }
+  .about__media {
+    grid-column: 1 / span 4;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--color-border-hairline);
+  }
+  .about__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .about__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212, 196, 160, 0.12);
+    pointer-events: none;
+  }
+  .about__text {
+    grid-column: 5 / span 8;
+  }
+  .about__overline {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .about__overline::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--color-accent-gold);
+    margin-bottom: 1rem;
+  }
+  .about__name {
+    margin-top: 1.25rem;
+    line-height: 1.05;
+  }
+  .about__rank {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  .about__extra {
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+  }
+  .about__desc {
+    margin-top: 1rem;
+    max-width: 34rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .about__media,
+    .about__text {
+      grid-column: 1 / -1;
+    }
+    .about__media {
+      max-width: 24rem;
+    }
+  }
+
+  /* ===== Результаты / работы ===== */
+  .works {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .works__title {
+    margin-bottom: 3rem;
+  }
+  .works__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--color-border-hairline);
+    border: 1px solid var(--color-border-hairline);
+  }
+  .works__item {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-bg-champagne);
+  }
+  .works__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .works__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212, 196, 160, 0.12);
+    pointer-events: none;
+  }
+
+  @media (max-width: 1023px) {
+    .works__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ===== Отзывы ===== */
+  .reviews {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .reviews__head {
+    margin-bottom: 2rem;
+    max-width: 40rem;
+  }
+  .reviews__lead {
+    margin-top: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .reviews__item {
+    margin: 0;
+    padding-block: 2.25rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .reviews__text {
+    max-width: 48rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.25;
+    color: var(--color-text-deep);
+  }
+  .reviews__author {
+    margin-top: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+  }
+  .reviews__name {
+    font-weight: 500;
+    color: var(--color-text-deep);
+  }
+  .reviews__service {
+    color: var(--color-text-muted);
+  }
+  .reviews__cta {
+    display: inline-block;
+    margin-top: 2.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-deep);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  /* ===== Контакты ===== */
+  .contacts {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .contacts__title {
+    margin-bottom: 3rem;
+  }
+  .contacts__grid {
+    align-items: start;
+  }
+  .contacts__info {
+    grid-column: 1 / span 5;
+  }
+  .contacts__map {
+    grid-column: 7 / span 6;
+    border: 0.5px solid var(--color-border-hairline);
+    min-height: 26rem;
+  }
+  .contacts__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 26rem;
+    border: 0;
+  }
+  .contacts__address {
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+  }
+  .contacts__map-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-deep);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-gold);
+    text-underline-offset: 0.3em;
+  }
+  .contacts__meta {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .contacts__meta > div {
+    border-top: 0.5px solid var(--color-border-hairline);
+    padding-top: 1.25rem;
+  }
+  .contacts__meta dt {
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .contacts__meta dd {
+    color: var(--color-text-primary);
+  }
+  .contacts__meta a {
+    color: var(--color-text-deep);
+    text-decoration: none;
+  }
+  .contacts__meta a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-gold);
+  }
+
+  @media (max-width: 1023px) {
+    .contacts__info,
+    .contacts__map {
+      grid-column: 1 / -1;
+    }
+    .contacts__map,
+    .contacts__map iframe {
+      min-height: 18rem;
+    }
+  }
+
+  /* ===== Преимущества ===== */
+  .adv {
+    padding-block: 4rem 5rem;
+  }
+  .adv__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--color-border-hairline);
+    border: 0.5px solid var(--color-border-hairline);
+  }
+  .adv__item {
+    padding: 2rem;
+    background: var(--color-bg-champagne);
+  }
+  .adv__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-deep);
+  }
+  .adv__text {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  /* ===== Цитата ===== */
+  .quote {
+    padding-block: 6rem 7rem;
+    text-align: center;
+  }
+  .quote__text {
+    margin-inline: auto;
+    max-width: 46rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+    line-height: 1.3;
+    color: var(--color-text-deep);
+  }
+  .quote__tail {
+    margin-top: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+
+  /* ===== Сертификаты ===== */
+  .certs {
+    padding-block: 5rem 6rem;
+    border-top: 0.5px solid var(--color-border-hairline);
+  }
+  .certs__title {
+    margin-bottom: 3rem;
+  }
+  .certs__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--color-border-hairline);
+    border: 1px solid var(--color-border-hairline);
+  }
+  .certs__item {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--color-bg-champagne);
+  }
+  .certs__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .certs__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212, 196, 160, 0.1);
+    pointer-events: none;
+  }
+
+  @media (max-width: 1023px) {
+    .adv__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .certs__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .adv__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 </Layout>

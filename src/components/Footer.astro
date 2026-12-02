@@ -9,25 +9,95 @@ const socials = [
 ]
 ---
 
-<footer class="bg-plum py-10 text-center text-white">
-  <p class="font-serif text-2xl">{site.brand}</p>
-  <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-white/80">
-    г. Гомель, площадь Привокзальная, 1<br />
-    гостиница «Гомель», 7 этаж, каб. 716
-  </p>
-  <nav class="mt-5 flex flex-wrap justify-center gap-4" aria-label="Социальные сети">
-    {socials.map((s) => (
-      <a
-        href={s.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-card border border-white/25 px-4 py-2 text-sm font-semibold transition hover:border-accent hover:bg-accent"
-      >
-        {s.label}
-      </a>
-    ))}
-  </nav>
-  <p class="mt-6 text-xs text-white/60">
-    © {new Date().getFullYear()} {site.brand}. Дипломированный косметолог-эстетист в Гомеле.
-  </p>
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div>
+      <p class="site-footer__name">{site.brand}</p>
+      <p class="site-footer__tagline">{site.tagline}</p>
+    </div>
+
+    <address class="site-footer__address">
+      {site.address.lines.map((l) => <span>{l}<br /></span>)}
+    </address>
+
+    <div class="site-footer__contact">
+      <a href={`tel:${site.phone}`} class="site-footer__phone">{site.phoneDisplay}</a>
+      <nav aria-label="Социальные сети" class="site-footer__social">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer">
+            {s.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {new Date().getFullYear()} {site.brand}. Дипломированный косметолог-эстетист в Гомеле.</p>
+  </div>
 </footer>
+
+<style>
+  .site-footer {
+    border-top: 0.5px solid var(--color-border-hairline);
+    background: var(--color-bg-sand);
+    color: var(--color-text-muted);
+  }
+  .site-footer__top {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem 2.5rem;
+  }
+  .site-footer__name {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-text-deep);
+  }
+  .site-footer__tagline {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .site-footer__address {
+    font-style: normal;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .site-footer__phone {
+    font-weight: 500;
+    color: var(--color-text-deep);
+  }
+  .site-footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .site-footer__social a {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .site-footer__social a:hover {
+    color: var(--color-text-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-accent-gold);
+  }
+  .site-footer__bottom {
+    border-top: 0.5px solid var(--color-border-hairline);
+    padding-block: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__top {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

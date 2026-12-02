@@ -23,7 +23,7 @@ export default defineConfig({
   },
   // Мгновенная навигация: предзагрузка внутренних страниц при наведении
   prefetch: {
-    prefetchAll: true,
+    prefetchAll: false,
     defaultStrategy: 'hover',
   },
 })
