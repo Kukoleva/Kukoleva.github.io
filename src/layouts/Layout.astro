@@ -42,7 +42,7 @@ const bookWhatsapp =
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex,follow" />}
-    <meta name="theme-color" content="#ff00ff" />
+    <meta name="theme-color" content="#f5efe6" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="yandex-verification" content="de46c259f3f331fb" />
 
@@ -67,7 +67,7 @@ const bookWhatsapp =
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -77,7 +77,7 @@ const bookWhatsapp =
       <script type="application/ld+json" set:html={JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)} />
     )}
   </head>
-  <body class="flex min-h-screen flex-col bg-bg font-sans text-fg">
+  <body class="flex min-h-screen flex-col bg-bg-champagne font-sans text-text-primary">
     <Header />
     <main class="flex-1">
       <slot />
@@ -92,7 +92,7 @@ const bookWhatsapp =
         href={bookWhatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        class="block rounded-card bg-gradient-to-r from-accent to-accent-dark py-3 text-center font-semibold text-white shadow-btn"
+        class="block rounded-card border border-accent-gold bg-graphite py-3 text-center font-semibold text-white"
       >
         📞 Записаться на приём
       </a>
@@ -121,23 +121,6 @@ const bookWhatsapp =
         els.forEach((el) => io.observe(el))
       }
       document.addEventListener('astro:page-load', initReveal)
-
-      // Neon ripple — эффект «волны» при клике по CTA-кнопкам
-      document.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement | null
-        if (!target) return
-        const host = target.closest('.shadow-btn, [data-ripple]') as HTMLElement | null
-        if (!host) return
-        const rect = host.getBoundingClientRect()
-        const size = Math.max(rect.width, rect.height, 40)
-        const ink = document.createElement('span')
-        ink.className = 'ripple-ink'
-        ink.style.width = ink.style.height = `${size}px`
-        ink.style.left = `${e.clientX - rect.left - size / 2}px`
-        ink.style.top = `${e.clientY - rect.top - size / 2}px`
-        host.appendChild(ink)
-        ink.addEventListener('animationend', () => ink.remove())
-      })
     </script>
   </body>
 </html>
