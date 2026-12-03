@@ -6,7 +6,7 @@ import Faq from '../components/Faq.astro'
 import BookingForm from '../components/react/BookingForm.tsx'
 import { site, advantages, faqSchema, organizationSchema, websiteSchema } from '../lib/site'
 import { reviews, faqs, works, certs } from '../lib/data'
-import hero from '../assets/hero.webp'
+import hero from '../assets/cosmetolog.jpg'
 
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order)
 const services = await getCollection('services')
