@@ -4,7 +4,7 @@ export const site = {
   tagline: 'Кабинет эстетической косметологии в Гомеле',
   legalName: 'Beauty Studio — кабинет эстетической косметологии',
   url: 'https://icosmetologist.by',
-  defaultImage: '/images/IMG22.webp',
+  defaultImage: '/images/cosmetolog.jpg',
   phone: '+375291770822',
   phoneDisplay: '+375 (29) 177-08-22',
   address: {
