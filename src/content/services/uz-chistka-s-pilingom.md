@@ -1,6 +1,6 @@
 ---
 slug: uz-chistka-s-pilingom
-title: 'Чистка лица УЗ + пилинг'
+title: 'УЗ-чистка лица с пилингом'
 category: 'chistka-lica'
 price: 100
 duration: '90 минут'

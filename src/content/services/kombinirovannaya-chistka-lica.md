@@ -1,6 +1,6 @@
 ---
 slug: kombinirovannaya-chistka-lica
-title: 'Чистка лица комбинированная'
+title: 'Комбинированная чистка лица'
 category: 'chistka-lica'
 price: 110
 duration: '80 минут'

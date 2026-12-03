@@ -21,7 +21,7 @@ const related = (await getCollection('services')).filter(
   (s) => s.data.category === service.data.category && s.id !== service.id,
 )
 
-const title = `${service.data.title} — Beauty Studio, Гомель`
+const title = `${service.data.title} в Гомеле — Beauty Studio`
 const description = service.data.shortDescription
 
 const bookUrl =
@@ -38,12 +38,11 @@ const crumbs = [
 
 // Сопоставление «услуга → статьи блога» для блока «Читайте также» (внутренняя перелинковка)
 const blogRelated: Record<string, string[]> = {
-  'omolazhivayushchiy-piling': ['biostimulyatory-vs-fillery', 'longevity-beauty-zdorovoe-starenie'],
-  'mikronidling-lico': ['longevity-beauty-zdorovoe-starenie', 'biostimulyatory-vs-fillery'],
+  'omolazhivayushchiy-piling': ['peptidy-vmesto-kislot', 'mitohondrialnyj-uhod'],
+  'mikronidling-lico': ['mitohondrialnyj-uhod', 'peptidy-vmesto-kislot'],
   'uhodovaya-procedura': ['peptidy-vmesto-kislot', 'mitohondrialnyj-uhod'],
-  'karboksiterapiya': ['ekzosomy-i-regenerativnaya-estetika'],
   'procedura-sovershennoe-siyanie': ['mitohondrialnyj-uhod'],
-  'konsultaciya': ['peptidy-vmesto-kislot', 'biostimulyatory-vs-fillery'],
+  'konsultaciya': ['peptidy-vmesto-kislot'],
 }
 
 const relatedPosts = (await getCollection('blog')).filter(

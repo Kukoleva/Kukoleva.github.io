@@ -1,6 +1,6 @@
 ---
 slug: kombinirovannaya-chistka-s-pilingom
-title: 'Чистка лица комбинированная + пилинг'
+title: 'Комбинированная чистка лица с пилингом'
 category: 'chistka-lica'
 price: 130
 duration: '100 минут'
